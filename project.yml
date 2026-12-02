@@ -1,0 +1,39 @@
+name: BuscaAirPods
+options:
+  bundleIdPrefix: app.buscaairpods
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  BuscaAirPods:
+    type: application
+    platform: iOS
+    sources:
+      - path: BuscaAirPods
+    info:
+      path: Config/Info.plist
+      properties:
+        CFBundleDisplayName: Busca AirPods
+        UILaunchScreen: {}
+        UIBackgroundModes:
+          - audio
+        NSBluetoothAlwaysUsageDescription: "Busca AirPods usa Bluetooth para mostrar qué dispositivos hay cerca y lo cerca que están."
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.buscaairpods.finder
+        TARGETED_DEVICE_FAMILY: "1"
+schemes:
+  BuscaAirPods:
+    build:
+      targets:
+        BuscaAirPods: all
+    run:
+      config: Debug
+    archive:
+      config: Release

@@ -1,0 +1,13 @@
+Te adjunto un .zip con una app de iPhone (SwiftUI + XcodeGen). Necesito que la dejes compilando en GitHub. Haz esto:
+
+1. Crea un repositorio nuevo llamado busca-airpods (público, para que las máquinas macOS de GitHub Actions sean gratis) y sube TODO el contenido del zip a la rama main, respetando las carpetas tal cual. La carpeta .github, el archivo project.yml y la carpeta BuscaAirPods deben quedar en la raíz del repositorio (no dentro de otra carpeta). Es imprescindible que se suba el archivo .github/workflows/build-ipa.yml (carpeta oculta que empieza por punto).
+
+2. Si no puedes crear repositorios ni subir archivos tú mismo, dímelo ya y dame los pasos exactos, clic a clic, para hacerlo desde la web github.com sin usar la terminal (Add file > Upload files, incluida la carpeta .github).
+
+3. Cuando esté subido, comprueba que se ha lanzado la acción «Build IPA» (pestaña Actions). Si no, dime cómo lanzarla con «Run workflow».
+
+4. El código nunca se ha compilado. Si la acción falla, lee el log del error, corrige el código o el project.yml, vuelve a subir y repite hasta que salga en verde. Dime en una frase qué cambiaste.
+
+5. Cuando termine bien, dime dónde descargar BuscaAirPods.ipa (pestaña Releases > «BuscaAirPods (última versión)») y nada más. No me expliques el código.
+
+No cambies el diseño ni las funciones de la app.
