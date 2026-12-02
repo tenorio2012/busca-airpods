@@ -1,0 +1,62 @@
+name: Build IPA
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar XcodeGen
+        run: brew install xcodegen
+
+      - name: Generar el proyecto de Xcode
+        run: |
+          mkdir -p Config
+          xcodegen generate
+
+      - name: Compilar sin firmar
+        run: |
+          xcodebuild \
+            -project BuscaAirPods.xcodeproj \
+            -scheme BuscaAirPods \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Crear el .ipa
+        run: |
+          ls build/Build/Products/Release-iphoneos/
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/BuscaAirPods.app Payload/
+          zip -qr BuscaAirPods.ipa Payload
+          ls -lh BuscaAirPods.ipa
+
+      - name: Guardar como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: BuscaAirPods-ipa
+          path: BuscaAirPods.ipa
+
+      - name: Publicar en Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete ipa-latest --yes --cleanup-tag || true
+          gh release create ipa-latest BuscaAirPods.ipa \
+            --target "$GITHUB_SHA" \
+            --title "BuscaAirPods (última versión)" \
+            --notes "Descarga BuscaAirPods.ipa e instálalo en el iPhone con Sideloadly."
